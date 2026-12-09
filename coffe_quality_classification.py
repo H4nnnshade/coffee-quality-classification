@@ -431,7 +431,13 @@ def build_backbone(backbone_name):
         )
         preprocess = tf.keras.applications.efficientnet.preprocess_input
     elif backbone_name == "shufflenetv2":
-       import keras_cv
+        try:
+            import keras_cv
+        except Exception as exc:
+            raise ImportError(
+                "Backbone shufflenetv2 butuh paket keras-cv. "
+                "Install dengan: pip install keras-cv"
+            ) from exc
         base = keras_cv.models.ShuffleNetV2Backbone.from_preset(
             "shufflenetv2_1.0_224"
         )
